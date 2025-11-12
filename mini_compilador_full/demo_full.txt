@@ -1,0 +1,60 @@
+=== Fonte ===
+a = 3 + 4 * 2; b = a / (5 - 2); c = (a + b) * 2; a + b + c
+
+=== Tokens ===
+ID      a        (linha 1, col 1)
+ASSIGN  =        (linha 1, col 3)
+NUM     3        (linha 1, col 5)
+PLUS    +        (linha 1, col 7)
+NUM     4        (linha 1, col 9)
+TIMES   *        (linha 1, col 11)
+NUM     2        (linha 1, col 13)
+SEMI    ;        (linha 1, col 14)
+ID      b        (linha 1, col 16)
+ASSIGN  =        (linha 1, col 18)
+ID      a        (linha 1, col 20)
+DIV     /        (linha 1, col 22)
+LPAREN  (        (linha 1, col 24)
+NUM     5        (linha 1, col 25)
+MINUS   -        (linha 1, col 27)
+NUM     2        (linha 1, col 29)
+RPAREN  )        (linha 1, col 30)
+SEMI    ;        (linha 1, col 31)
+ID      c        (linha 1, col 33)
+ASSIGN  =        (linha 1, col 35)
+LPAREN  (        (linha 1, col 37)
+ID      a        (linha 1, col 38)
+PLUS    +        (linha 1, col 40)
+ID      b        (linha 1, col 42)
+RPAREN  )        (linha 1, col 43)
+TIMES   *        (linha 1, col 45)
+NUM     2        (linha 1, col 47)
+SEMI    ;        (linha 1, col 48)
+ID      a        (linha 1, col 50)
+PLUS    +        (linha 1, col 52)
+ID      b        (linha 1, col 54)
+PLUS    +        (linha 1, col 56)
+ID      c        (linha 1, col 58)
+
+=== AST (LL(1)) ===
+Program(statements=[Assign(name='a', expr=BinOp(op='+', left=Num(value='3'), right=BinOp(op='*', left=Num(value='4'), right=Num(value='2')))), Assign(name='b', expr=BinOp(op='/', left=Var(name='a'), right=BinOp(op='-', left=Num(value='5'), right=Num(value='2')))), Assign(name='c', expr=BinOp(op='*', left=BinOp(op='+', left=Var(name='a'), right=Var(name='b')), right=Num(value='2'))), ExprStmt(expr=BinOp(op='+', left=BinOp(op='+', left=Var(name='a'), right=Var(name='b')), right=Var(name='c')))])
+
+=== AST (Bottom-Up) ===
+Program(statements=[Assign(name='a', expr=BinOp(op='+', left=Num(value='3'), right=BinOp(op='*', left=Num(value='4'), right=Num(value='2')))), Assign(name='b', expr=BinOp(op='/', left=Var(name='a'), right=BinOp(op='-', left=Num(value='5'), right=Num(value='2')))), Assign(name='c', expr=BinOp(op='*', left=BinOp(op='+', left=Var(name='a'), right=Var(name='b')), right=Num(value='2'))), ExprStmt(expr=BinOp(op='+', left=BinOp(op='+', left=Var(name='a'), right=Var(name='b')), right=Var(name='c')))])
+
+=== Semântica ===
+Tabela de símbolos: {'a': 'int', 'b': 'int', 'c': 'int'}
+
+=== 3-Address Code ===
+t1 = 4 * 2
+t2 = 3 + t1
+a = t2
+t3 = 5 - 2
+t4 = a / t3
+b = t4
+t5 = a + b
+t6 = t5 * 2
+c = t6
+t7 = a + b
+t8 = t7 + c
+# result t8

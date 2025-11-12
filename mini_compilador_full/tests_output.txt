@@ -1,0 +1,21 @@
+
+E
+======================================================================
+ERROR: test_all (unittest.loader._FailedTest.test_all)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_all
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/mnt/data/mini_compilador_full/tests/test_all.py", line 3, in <module>
+    from lexer import Lexer
+ModuleNotFoundError: No module named 'lexer'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
